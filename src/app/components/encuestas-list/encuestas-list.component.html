@@ -1,0 +1,32 @@
+<h2>Crear nueva encuesta</h2>
+
+<div>
+  <input type="text" placeholder="Título de la encuesta" [(ngModel)]="titulo">
+</div>
+
+<div *ngFor="let pregunta of preguntas; let i=index" style="border:1px solid #ccc;padding:10px;margin-top:10px;">
+  <input type="text" placeholder="Pregunta" [(ngModel)]="pregunta.texto">
+  <button (click)="eliminarPregunta(i)">Eliminar pregunta</button>
+
+  <div *ngFor="let opcion of pregunta.opciones; let j=index" style="margin-left:15px;">
+    <input type="text" placeholder="Opción" [(ngModel)]="opcion.texto">
+    <button (click)="eliminarOpcion(pregunta,j)">Eliminar opción</button>
+  </div>
+  <button (click)="agregarOpcion(pregunta)" style="margin-left:15px;">Agregar opción</button>
+</div>
+
+<button (click)="agregarPregunta()">Agregar pregunta</button>
+<button (click)="crearEncuesta()">Crear encuesta</button>
+
+<hr>
+
+<h2>Encuestas existentes</h2>
+<ul>
+  <li *ngFor="let e of encuestas">
+    {{ e.titulo }}
+    <button (click)="editarEncuesta(e)">Editar</button>
+    <button (click)="eliminarEncuesta(e.id)" style="color:red;">Eliminar</button>
+    <a [routerLink]="['/responder', e.id]" style="margin-left:5px;">Responder</a>
+    <a [routerLink]="['/resultados', e.id]" style="margin-left:5px;">Resultados</a>
+  </li>
+</ul>
